@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!isUserLoading && !user) {
       // User is logged out, redirect to sign-in
-      window.location.href = "/sign-in.html";
+      window.location.href = "./sign-in.html";
     } else if (!isUserLoading && user) {
       // User is logged in, load notifications
       console.log("Loading notifications for user:", user.uid);

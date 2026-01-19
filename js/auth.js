@@ -72,7 +72,7 @@ async function signOutUser() {
   try {
     await firebaseAuth.signOut();
     createToast("Logged Out", "You have been successfully logged out.");
-    window.location.href = "/sign-in.html"; // Direct redirect as per original Next.js code
+    window.location.href = "./sign-in.html"; // Direct redirect as per original Next.js code
   } catch (error) {
     console.error("Sign-out error:", error);
     createToast(
@@ -110,12 +110,12 @@ function updateHeader() {
   if (currentUser) {
     nav.classList.remove("hidden"); // Show nav for logged-in users
     nav.innerHTML = `
-            <a href="/dashboard.html" class="button button-ghost">Dashboard</a>
-            <a href="/report.html" class="button button-ghost">Report an Item</a>
-            <a href="/inbox.html" class="button button-ghost">Inbox</a>
+            <a href="./dashboard.html" class="button button-ghost">Dashboard</a>
+            <a href="./report.html" class="button button-ghost">Report an Item</a>
+            <a href="./inbox.html" class="button button-ghost">Inbox</a>
             ${
               currentUser.email === "admin@gmail.com"
-                ? `<a href="/admin.html" class="button button-ghost">Admin</a>`
+                ? `<a href="./admin.html" class="button button-ghost">Admin</a>`
                 : ""
             }
         `;
@@ -163,8 +163,8 @@ function updateHeader() {
   } else {
     nav.classList.add("hidden"); // Hide nav for logged-out users
     authSection.innerHTML = `
-            <a href="/sign-in.html" class="button button-ghost">Sign In</a>
-            <a href="/sign-up.html" class="button button-primary">Sign Up</a>
+            <a href="./sign-in.html" class="button button-ghost">Sign In</a>
+            <a href="./sign-up.html" class="button button-primary">Sign Up</a>
         `;
   }
 }
