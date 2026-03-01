@@ -37,7 +37,7 @@ async function signInUser(email, password) {
       error.code === "auth/invalid-credential"
         ? "Invalid email or password."
         : "An unexpected error occurred. Please try again.",
-      "destructive"
+      "destructive",
     );
     throw error; // Re-throw to allow page-specific handling
   }
@@ -47,12 +47,12 @@ async function signUpUser(name, email, password) {
   try {
     const userCredential = await firebaseAuth.createUserWithEmailAndPassword(
       email,
-      password
+      password,
     );
     await userCredential.user.updateProfile({ displayName: name });
     createToast(
       "Account Created!",
-      "Your account has been created successfully."
+      "Your account has been created successfully.",
     );
     // Redirection handled by onUserChange listener in page scripts
   } catch (error) {
@@ -62,7 +62,7 @@ async function signUpUser(name, email, password) {
       error.code === "auth/email-already-in-use"
         ? "This email is already registered."
         : "An unexpected error occurred. Please try again.",
-      "destructive"
+      "destructive",
     );
     throw error; // Re-throw to allow page-specific handling
   }
@@ -78,7 +78,7 @@ async function signOutUser() {
     createToast(
       "Logout Failed",
       "An error occurred during logout.",
-      "destructive"
+      "destructive",
     );
     throw error;
   }
@@ -115,8 +115,8 @@ function updateHeader() {
             <a href="./inbox.html" class="button button-ghost">Inbox</a>
             ${
               currentUser.email === "admin@gmail.com"
-                ? `<a href="./admin.html" class="button button-ghost">Admin</a>`
-                : ""
+                ? `<a href="./messages.html" class="button button-ghost">Messages</a><a href="./admin.html" class="button button-ghost">Admin</a>`
+                : `<a href="./contact-us.html" class="button button-ghost">Contact Us</a>`
             }
         `;
 
@@ -137,7 +137,7 @@ function updateHeader() {
       false,
       null,
       false,
-      "relative h-8 w-8 rounded-full flex items-center justify-center"
+      "relative h-8 w-8 rounded-full flex items-center justify-center",
     );
     avatarTrigger.style.border = "1px solid black";
     avatarTrigger.style.color = "inherit";

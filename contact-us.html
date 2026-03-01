@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - ClaimIt</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/ui-components.js"></script>
+    <script src="./js/auth.js"></script>
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container"></div>
+    <header id="main-header"></header>
+
+    <div class="flex min-h-screen flex-col bg-background p-4">
+      <div class="flex flex-col items-center justify-center flex-1 py-8">
+        <div
+          class="card w-full max-w-2xl border-0 shadow-none sm-border sm-shadow-sm"
+        >
+          <div class="card-header text-center">
+            <h1 class="text-3xl font-bold mb-2">Contact Us</h1>
+            <p class="text-muted-foreground">
+              Send us a message and we'll get back to you as soon as possible
+            </p>
+          </div>
+
+          <div class="card-content">
+            <form id="contactForm" class="space-y-4">
+              <div>
+                <label for="name" class="form-label">Full Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter your full name"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="email" class="form-label">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="subject" class="form-label">Subject *</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="What is this about?"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="message" class="form-label">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Please enter your message here..."
+                  class="form-input"
+                  rows="6"
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="button button-primary w-full"
+                id="submitButton"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/contact.js"></script>
+  </body>
+</html>

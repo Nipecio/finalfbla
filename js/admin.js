@@ -109,8 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
       claim.status === "Pending"
         ? "secondary"
         : claim.status === "Approved"
-        ? "default"
-        : "destructive";
+          ? "default"
+          : "destructive";
     const statusBadge = createBadge(claim.status, badgeVariant);
     cardFooter.appendChild(statusBadge);
 
@@ -130,11 +130,11 @@ document.addEventListener("DOMContentLoaded", () => {
             "Rejected",
             claim.foundItemId,
             claim.id,
-            onUpdate
+            onUpdate,
           );
           rejectButton.disabled = false;
           approveButton.disabled = false;
-        }
+        },
       );
       buttonGroup.appendChild(rejectButton);
 
@@ -150,11 +150,11 @@ document.addEventListener("DOMContentLoaded", () => {
             "Approved",
             claim.foundItemId,
             claim.id,
-            onUpdate
+            onUpdate,
           );
           rejectButton.disabled = false;
           approveButton.disabled = false;
-        }
+        },
       );
       buttonGroup.appendChild(approveButton);
       cardFooter.appendChild(buttonGroup);
@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         createToast(
           "Claim Approved & Item Removed",
-          "The item has been removed from the dashboard."
+          "The item has been removed from the dashboard.",
         );
       } else {
         // Same optimistic update for rejections
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
       createToast(
         "Update Failed",
         `Could not ${status.toLowerCase()} the claim.`,
-        "destructive"
+        "destructive",
       );
     }
   }
@@ -287,18 +287,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
           createToast(
             "History Cleared",
-            `All ${status.toLowerCase()} claims have been deleted.`
+            `All ${status.toLowerCase()} claims have been deleted.`,
           );
           await fetchClaims(); // Refresh the claims list
         } catch (error) {
           console.error(
             `Error clearing ${status.toLowerCase()} history:`,
-            error
+            error,
           );
           createToast(
             "Deletion Failed",
             `Could not clear ${status.toLowerCase()} history.`,
-            "destructive"
+            "destructive",
           );
         }
       },
@@ -371,9 +371,9 @@ document.addEventListener("DOMContentLoaded", () => {
           false,
           () =>
             handleClearHistory(
-              activeTabData.value === "approved" ? "Approved" : "Rejected"
+              activeTabData.value === "approved" ? "Approved" : "Rejected",
             ),
-          activeTabData.claims.length === 0 // Disable if no claims to clear
+          activeTabData.claims.length === 0, // Disable if no claims to clear
         );
         clearButtonContainer.appendChild(clearButton);
         contentDiv.appendChild(clearButtonContainer);
@@ -400,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isUserLoading) {
       tabsContentContainer.innerHTML = createSkeleton(
         "100%",
-        "200px"
+        "200px",
       ).outerHTML;
       return;
     }
